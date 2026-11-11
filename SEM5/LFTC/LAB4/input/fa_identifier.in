@@ -1,0 +1,10 @@
+# FA for BarcaScript identifiers (BNF v2, 1.3)
+#   <identifier> ::= <letter> { <letter> | <digit> | "_" }
+# q0 = nothing read yet, q1 = a valid identifier was read
+states   = q0 q1
+alphabet = [a-zA-Z0-9_]
+initial  = q0
+final    = q1
+transitions
+  q0  [a-zA-Z]       q1
+  q1  [a-zA-Z0-9_]   q1

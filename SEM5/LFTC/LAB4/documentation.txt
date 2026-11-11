@@ -1,0 +1,226 @@
+BarcaScript - Lab 4: Finite Automata and the transformation FA -> RG
+====================================================================
+
+Statement: for the DSL from Lab 1 (BarcaScript), use FA (finite automata) and
+RG (regular grammars) for identifiers and constants.
+  Requirement 1: define FA or RG          -> FA are defined (section 2)
+  Requirement 2: implement FA -> RG or RG -> FA
+                                          -> FA -> RG is implemented (section 3)
+
+The token definitions come from the lexical part of the BarcaScript grammar
+(LAB1/Barca_DSL_BNF.txt, refined in LAB2/Barca_DSL_BNF_v2.txt, which is also
+what the Lab 3 lexer uses):
+
+  <identifier> ::= <letter> { <letter> | <digit> | "_" }      (not a keyword)
+  <number>     ::= "0" | ["-"] <non_zero_digit> { <digit> }
+  <string>     ::= '"' { printable ASCII character except '"' } '"'
+
+  letter = a..z A..Z    digit = 0..9    non_zero_digit = 1..9
+
+
+1. DEFINITIONS
+--------------
+
+1.1 Finite automaton
+A finite automaton is a 5-tuple  M = (Q, Sigma, delta, q0, F)  where
+  Q      - a finite set of states
+  Sigma  - a finite alphabet (input symbols)
+  delta  - the transition function, delta : Q x Sigma -> P(Q)
+  q0     - the initial state, q0 in Q
+  F      - the set of final states, F included in Q
+M is deterministic (DFA) when |delta(q, a)| <= 1 for every q and a.
+A word w = a1 a2 ... an is accepted when, starting in q0 and reading a1 ... an
+one by one, M ends in a final state:
+  L(M) = { w in Sigma* | delta*(q0, w) contains a state of F }
+
+1.2 Regular grammar
+A grammar G = (N, Sigma, P, S) (N = nonterminals, Sigma = terminals,
+P = productions, S = start symbol) is regular (right-linear) when every
+production has one of the forms
+  A -> aB        A -> a        S -> epsilon
+with A, B in N and a in Sigma; S -> epsilon is allowed only for the start
+symbol and only if S does not appear on the right side of any production.
+  L(G) = { w in Sigma* | S =>* w }
+
+1.3 Notation for big alphabets
+The alphabets here are large (52 letters, 95 printable ASCII characters), so
+both in this document and in the files a set of symbols is written like a
+regex character class:
+  [a-zA-Z]     any letter              [0-9]     any digit
+  [1-9]        non-zero digit          [\-]      the minus sign
+  ["]          the double quote        [ !#-~]   printable ASCII except "
+  [ -~]        all printable ASCII (space .. ~)
+A set is only a shorthand: "q0 [ab] q1" means the two transitions
+delta(q0, a) = q1 and delta(q0, b) = q1, and "S -> [ab] A" means the two
+productions S -> aA and S -> bA. The program expands every set into single
+characters, so internally Sigma, delta and P are exactly as in 1.1 / 1.2.
+
+
+2. REQUIREMENT 1 - THE FINITE AUTOMATA
+--------------------------------------
+
+All three automata are deterministic. A missing transition means the word is
+rejected (implicit error state).
+
+2.1 Identifiers   (input/fa_identifier.in)
+  Q = {q0, q1}   Sigma = [a-zA-Z0-9_]   initial q0   F = {q1}
+  q0 = nothing read, q1 = a valid identifier was read
+
+      delta  | letter | digit | _
+      -------+--------+-------+----
+      ->q0   |   q1   |   -   |  -
+      *q1    |   q1   |  q1   | q1
+
+            letter          letter, digit, _
+      ->(q0) -------> ((q1)) <-----+
+                         |         |
+                         +---------+
+
+  top_3:   q0 -t-> q1 -o-> q1 -p-> q1 -_-> q1 -3-> q1    q1 final => accepted
+  2player: no transition from q0 on '2'                   => rejected
+
+  Keywords (Squad, if, else, end, for, in, and, or, announce, scout) are
+  accepted by this FA too; as in Lab 3, the lexer checks the keyword table
+  first, so a reserved word is never classified as an identifier.
+
+2.2 Integer constants   (input/fa_integer.in)
+  Q = {q0, q1, q2, q3}   Sigma = [0-9\-]   initial q0   F = {q1, q3}
+  q0 = start, q1 = read "0", q2 = read "-", q3 = read a non-zero number
+
+      delta  |  0  | 1..9 |  -
+      -------+-----+------+----
+      ->q0   | q1  |  q3  | q2
+      *q1    |  -  |  -   |  -
+      q2     |  -  |  q3  |  -
+      *q3    | q3  |  q3  |  -
+
+                 0
+      ->(q0) --------> ((q1))
+         |  \
+       - |   \ 1..9         0..9
+         v    v          +--------+
+        (q2) --------> ((q3)) <---+
+               1..9
+
+  Accepted: 0  7  20  -5  -120        Rejected: 007  -0  -  00  5-
+
+2.3 String constants   (input/fa_string.in)
+  Q = {q0, q1, q2}   Sigma = [ -~]   initial q0   F = {q2}
+  q0 = start, q1 = inside the string, q2 = closing quote read
+
+      delta  |  "  | printable except "
+      -------+-----+-------------------
+      ->q0   | q1  |  -
+      q1     | q2  |  q1
+      *q2    |  -  |  -
+
+               "              "
+      ->(q0) -----> (q1) -----> ((q2))
+                     | ^
+                     +-+  [ !#-~]
+
+  Accepted: ""  "FW"  "De Jong"  "a:=b"     Rejected: "abc  abc"  "a"b"
+
+
+3. REQUIREMENT 2 - THE TRANSFORMATION FA -> RG   (transformations.py)
+-------------------------------------------------------------------
+
+3.1 Algorithm
+Given M = (Q, Sigma, delta, q0, F), build G = (N, Sigma, P, S):
+  N = Q,  S = q0
+  for every transition delta(p, a) = q:
+      add  p -> a q
+      if q is in F, also add  p -> a
+  if q0 is in F (the empty word is accepted):
+      if q0 never appears as a target, add  q0 -> epsilon
+      otherwise add a new start symbol q0' with a copy of every production of
+      q0 plus q0' -> epsilon (so the grammar stays regular)
+
+3.2 Why it works
+A path q0 -a1-> p1 -a2-> p2 ... -an-> pn with pn in F corresponds to the
+derivation  q0 => a1 p1 => a1 a2 p2 => ... => a1 a2 ... an
+where every step uses p -> a q, and the last step uses p(n-1) -> an, which
+exists because pn is final. So the grammar generates exactly the words the
+automaton accepts: L(G) = L(M).
+
+3.3 Results  (python main.py demo, also saved in out/rg_from_fa_*.out)
+
+Identifiers:
+  q0 -> [A-Za-z] q1 | [A-Za-z]
+  q1 -> [0-9A-Z_a-z] q1 | [0-9A-Z_a-z]
+  Derivation of top_3:  q0 => t q1 => to q1 => top q1 => top_ q1 => top_3
+
+Integer constants:
+  q0 -> [0] q1 | [\-] q2 | [1-9] q3 | [0-9]
+  q2 -> [1-9] q3 | [1-9]
+  q3 -> [0-9] q3 | [0-9]
+  (q1 has no outgoing transitions, so it has no productions. The alternatives
+   "0" and "[1-9]" of q0 are printed together as [0-9].)
+  Derivation of -120:  q0 => - q2 => -1 q3 => -12 q3 => -120
+
+String constants:
+  q0 -> ["] q1
+  q1 -> [ !#-~] q1 | ["] q2 | ["]
+  Derivation of "FW":  q0 => " q1 => "F q1 => "FW q1 => "FW"
+
+None of the three automata accepts the empty word, so no epsilon production
+appears.
+
+
+4. INPUT FILE FORMAT (FA)
+-------------------------
+Lines starting with # are comments.
+
+  states   = q0 q1
+  alphabet = [a-zA-Z0-9_]
+  initial  = q0
+  final    = q1
+  transitions
+    q0  [a-zA-Z]       q1
+    q1  [a-zA-Z0-9_]   q1
+
+Symbols are always written between [ ]; inside, the characters [ ] \ - are
+escaped with a backslash when they are meant literally (e.g. [\-]).
+When a file is loaded, the program checks that the initial state, the final
+states and the states of every transition are in Q, and that every transition
+symbol is in Sigma; otherwise an error with the file name / line is shown.
+
+
+5. PROGRAM STRUCTURE AND HOW TO RUN
+-----------------------------------
+Tools: Python 3 (no external libraries).
+
+  charset.py            character sets [..], tokenizer, file reader
+  finite_automaton.py   class FiniteAutomaton: load from file, validate,
+                        is_deterministic, accepts, print
+  regular_grammar.py    class RegularGrammar: checks the productions are
+                        right-linear, print
+  transformations.py    fa_to_rg
+  main.py               menu + demo
+  tests.py              unit tests
+  input/                the 3 FA definitions (section 2)
+  out/                  results produced by "python main.py demo"
+
+Run (in a terminal, inside the LAB4 folder):
+  python main.py demo         transforms each FA into a RG, prints both and
+                              writes out/rg_from_fa_*.out
+  python main.py              interactive menu:
+                                1  load an FA (file name from input/)
+                                2  show the current FA
+                                3  check if a sequence is accepted by the FA
+                                4  transform the current FA -> RG
+                                5  save the resulting RG to a file
+  python -m unittest tests -v run the tests
+
+
+6. TESTING
+----------
+tests.py checks:
+  - every FA accepts / rejects a list of words (including the Lab 3 lexical
+    errors: 007, 2player, "abc, -0);
+  - the transformation is correct: for each FA, the grammar produced by
+    fa_to_rg generates exactly the words the FA accepts, on every word of
+    length <= 5 over a probe alphabet that contains a lowercase and an
+    uppercase letter, _, 0, 5, -, " and space (37449 words);
+  - the epsilon case (new start symbol when the initial state is final);
+  - parsing / printing of character sets.

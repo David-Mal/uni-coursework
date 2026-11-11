@@ -1,0 +1,13 @@
+# FA for BarcaScript integer constants (BNF v2, 1.4)
+#   <number> ::= "0" | ["-"] <non_zero_digit> { <digit> }
+# q0 = start, q1 = read "0", q2 = read "-", q3 = read a non-zero number
+states   = q0 q1 q2 q3
+alphabet = [0-9\-]
+initial  = q0
+final    = q1 q3
+transitions
+  q0  [0]     q1
+  q0  [\-]    q2
+  q0  [1-9]   q3
+  q2  [1-9]   q3
+  q3  [0-9]   q3

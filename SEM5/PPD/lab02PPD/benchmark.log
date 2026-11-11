@@ -1,0 +1,302 @@
+﻿Compiling C++...
+Compiling Java...
+
+====================================
+Testing 10x10 (k = 3)
+====================================
+
+cpp
+Producing sequential reference...
+Running sequential...
+  Run 1: 0.0013 ms (verified)
+  Run 2: 0.0014 ms (verified)
+  Run 3: 0.0014 ms (verified)
+  Run 4: 0.0015 ms (verified)
+  Run 5: 0.0016 ms (verified)
+  Run 6: 0.0014 ms (verified)
+  Run 7: 0.0013 ms (verified)
+  Run 8: 0.0013 ms (verified)
+  Run 9: 0.0014 ms (verified)
+  Run 10: 0.0016 ms (verified)
+Running horizontal with 2 threads...
+  Run 1: 0.9001 ms (verified)
+  Run 2: 0.7667 ms (verified)
+  Run 3: 0.8416 ms (verified)
+  Run 4: 0.9167 ms (verified)
+  Run 5: 0.9988 ms (verified)
+  Run 6: 0.7886 ms (verified)
+  Run 7: 0.7067 ms (verified)
+  Run 8: 9.5 ms (verified)
+  Run 9: 0.7521 ms (verified)
+  Run 10: 0.7926 ms (verified)
+
+java
+Producing sequential reference...
+Running sequential...
+  Run 1: 0.0883 ms (verified)
+  Run 2: 0.0232 ms (verified)
+  Run 3: 0.0224 ms (verified)
+  Run 4: 0.0219 ms (verified)
+  Run 5: 0.0238 ms (verified)
+  Run 6: 0.0226 ms (verified)
+  Run 7: 0.0237 ms (verified)
+  Run 8: 0.0242 ms (verified)
+  Run 9: 0.0222 ms (verified)
+  Run 10: 0.0225 ms (verified)
+Running horizontal with 2 threads...
+  Run 1: 8.8621 ms (verified)
+  Run 2: 8.7827 ms (verified)
+  Run 3: 9.3002 ms (verified)
+  Run 4: 11.0425 ms (verified)
+  Run 5: 8.9206 ms (verified)
+  Run 6: 9.2189 ms (verified)
+  Run 7: 9.0706 ms (verified)
+  Run 8: 9.4051 ms (verified)
+  Run 9: 9.0983 ms (verified)
+  Run 10: 10.2444 ms (verified)
+
+====================================
+Testing 1000x1000 (k = 3)
+====================================
+
+cpp
+Producing sequential reference...
+Running sequential...
+  Run 1: 3.3895 ms (verified)
+  Run 2: 3.4064 ms (verified)
+  Run 3: 3.4919 ms (verified)
+  Run 4: 3.4027 ms (verified)
+  Run 5: 3.3821 ms (verified)
+  Run 6: 3.7356 ms (verified)
+  Run 7: 3.5688 ms (verified)
+  Run 8: 3.5069 ms (verified)
+  Run 9: 3.4407 ms (verified)
+  Run 10: 4.3558 ms (verified)
+Running horizontal with 2 threads...
+  Run 1: 2.9758 ms (verified)
+  Run 2: 2.8833 ms (verified)
+  Run 3: 3.0207 ms (verified)
+  Run 4: 2.8731 ms (verified)
+  Run 5: 2.9966 ms (verified)
+  Run 6: 2.8988 ms (verified)
+  Run 7: 4.2336 ms (verified)
+  Run 8: 4.2972 ms (verified)
+  Run 9: 16.506 ms (verified)
+  Run 10: 4.6659 ms (verified)
+Running horizontal with 4 threads...
+  Run 1: 2.8317 ms (verified)
+  Run 2: 2.1041 ms (verified)
+  Run 3: 3.2207 ms (verified)
+  Run 4: 2.6906 ms (verified)
+  Run 5: 3.3224 ms (verified)
+  Run 6: 2.2007 ms (verified)
+  Run 7: 3.1873 ms (verified)
+  Run 8: 2.546 ms (verified)
+  Run 9: 2.5265 ms (verified)
+  Run 10: 3.4749 ms (verified)
+Running horizontal with 8 threads...
+  Run 1: 3.62 ms (verified)
+  Run 2: 4.1123 ms (verified)
+  Run 3: 4.1259 ms (verified)
+  Run 4: 3.841 ms (verified)
+  Run 5: 2.9721 ms (verified)
+  Run 6: 4.0648 ms (verified)
+  Run 7: 3.6651 ms (verified)
+  Run 8: 4.0453 ms (verified)
+  Run 9: 4.0684 ms (verified)
+  Run 10: 3.9996 ms (verified)
+Running horizontal with 16 threads...
+  Run 1: 4.8113 ms (verified)
+  Run 2: 6.2424 ms (verified)
+  Run 3: 6.0116 ms (verified)
+  Run 4: 6.1747 ms (verified)
+  Run 5: 6.2638 ms (verified)
+  Run 6: 5.0658 ms (verified)
+  Run 7: 5.4832 ms (verified)
+  Run 8: 6.2407 ms (verified)
+  Run 9: 6.2482 ms (verified)
+  Run 10: 4.7502 ms (verified)
+
+java
+Producing sequential reference...
+Running sequential...
+  Run 1: 31.4413 ms (verified)
+  Run 2: 27.4558 ms (verified)
+  Run 3: 23.6836 ms (verified)
+  Run 4: 23.9603 ms (verified)
+  Run 5: 21.7245 ms (verified)
+  Run 6: 24.0032 ms (verified)
+  Run 7: 35.1127 ms (verified)
+  Run 8: 59.5196 ms (verified)
+  Run 9: 41.264 ms (verified)
+  Run 10: 21.2917 ms (verified)
+Running horizontal with 2 threads...
+  Run 1: 37.4781 ms (verified)
+  Run 2: 37.8179 ms (verified)
+  Run 3: 35.9749 ms (verified)
+  Run 4: 37.5642 ms (verified)
+  Run 5: 37.3264 ms (verified)
+  Run 6: 36.2996 ms (verified)
+  Run 7: 37.4836 ms (verified)
+  Run 8: 37.5054 ms (verified)
+  Run 9: 29.85 ms (verified)
+  Run 10: 38.8321 ms (verified)
+Running horizontal with 4 threads...
+  Run 1: 46.0739 ms (verified)
+  Run 2: 43.2145 ms (verified)
+  Run 3: 44.3206 ms (verified)
+  Run 4: 42.5986 ms (verified)
+  Run 5: 43.8916 ms (verified)
+  Run 6: 46.5167 ms (verified)
+  Run 7: 46.3824 ms (verified)
+  Run 8: 43.0812 ms (verified)
+  Run 9: 43.1315 ms (verified)
+  Run 10: 43.9455 ms (verified)
+Running horizontal with 8 threads...
+  Run 1: 43.7649 ms (verified)
+  Run 2: 43.6253 ms (verified)
+  Run 3: 43.179 ms (verified)
+  Run 4: 43.0608 ms (verified)
+  Run 5: 45.7149 ms (verified)
+  Run 6: 42.9184 ms (verified)
+  Run 7: 44.1548 ms (verified)
+  Run 8: 46.7097 ms (verified)
+  Run 9: 47.2006 ms (verified)
+  Run 10: 43.3029 ms (verified)
+Running horizontal with 16 threads...
+  Run 1: 46.6335 ms (verified)
+  Run 2: 44.4794 ms (verified)
+  Run 3: 44.3334 ms (verified)
+  Run 4: 44.7151 ms (verified)
+  Run 5: 44.2546 ms (verified)
+  Run 6: 44.5804 ms (verified)
+  Run 7: 45.4817 ms (verified)
+  Run 8: 45.3975 ms (verified)
+  Run 9: 49.9838 ms (verified)
+  Run 10: 44.001 ms (verified)
+
+====================================
+Testing 10000x10000 (k = 3)
+====================================
+
+cpp
+Producing sequential reference...
+Running sequential...
+  Run 1: 393.143 ms (verified)
+  Run 2: 344.182 ms (verified)
+  Run 3: 343.172 ms (verified)
+  Run 4: 353.879 ms (verified)
+  Run 5: 348.336 ms (verified)
+  Run 6: 350.574 ms (verified)
+  Run 7: 348.164 ms (verified)
+  Run 8: 356.92 ms (verified)
+  Run 9: 345.882 ms (verified)
+  Run 10: 350.81 ms (verified)
+Running horizontal with 2 threads...
+  Run 1: 186.749 ms (verified)
+  Run 2: 175.788 ms (verified)
+  Run 3: 186.076 ms (verified)
+  Run 4: 178.768 ms (verified)
+  Run 5: 185.302 ms (verified)
+  Run 6: 180.523 ms (verified)
+  Run 7: 179.903 ms (verified)
+  Run 8: 176.513 ms (verified)
+  Run 9: 205.436 ms (verified)
+  Run 10: 200.241 ms (verified)
+Running horizontal with 4 threads...
+  Run 1: 163.552 ms (verified)
+  Run 2: 97.993 ms (verified)
+  Run 3: 101.418 ms (verified)
+  Run 4: 121.149 ms (verified)
+  Run 5: 104.606 ms (verified)
+  Run 6: 141.554 ms (verified)
+  Run 7: 156.302 ms (verified)
+  Run 8: 104.403 ms (verified)
+  Run 9: 138.648 ms (verified)
+  Run 10: 119.53 ms (verified)
+Running horizontal with 8 threads...
+  Run 1: 96.8642 ms (verified)
+  Run 2: 100.813 ms (verified)
+  Run 3: 104.877 ms (verified)
+  Run 4: 101.701 ms (verified)
+  Run 5: 112.707 ms (verified)
+  Run 6: 100.391 ms (verified)
+  Run 7: 96.5872 ms (verified)
+  Run 8: 100.779 ms (verified)
+  Run 9: 105.756 ms (verified)
+  Run 10: 97.0318 ms (verified)
+Running horizontal with 16 threads...
+  Run 1: 100.585 ms (verified)
+  Run 2: 98.6929 ms (verified)
+  Run 3: 98.1205 ms (verified)
+  Run 4: 101.875 ms (verified)
+  Run 5: 99.6614 ms (verified)
+  Run 6: 98.5046 ms (verified)
+  Run 7: 111.042 ms (verified)
+  Run 8: 97.8879 ms (verified)
+  Run 9: 106.123 ms (verified)
+  Run 10: 104.715 ms (verified)
+
+java
+Producing sequential reference...
+Running sequential...
+  Run 1: 404.453 ms (verified)
+  Run 2: 431.7444 ms (verified)
+  Run 3: 505.766 ms (verified)
+  Run 4: 494.369 ms (verified)
+  Run 5: 599.5137 ms (verified)
+  Run 6: 569.0567 ms (verified)
+  Run 7: 667.9084 ms (verified)
+  Run 8: 842.5862 ms (verified)
+  Run 9: 559.7671 ms (verified)
+  Run 10: 610.2586 ms (verified)
+Running horizontal with 2 threads...
+  Run 1: 373.038 ms (verified)
+  Run 2: 429.1395 ms (verified)
+  Run 3: 260.7151 ms (verified)
+  Run 4: 268.3316 ms (verified)
+  Run 5: 252.5337 ms (verified)
+  Run 6: 265.0895 ms (verified)
+  Run 7: 274.0707 ms (verified)
+  Run 8: 267.2779 ms (verified)
+  Run 9: 262.7337 ms (verified)
+  Run 10: 233.7311 ms (verified)
+Running horizontal with 4 threads...
+  Run 1: 201.6591 ms (verified)
+  Run 2: 187.2933 ms (verified)
+  Run 3: 151.7308 ms (verified)
+  Run 4: 186.9042 ms (verified)
+  Run 5: 174.0166 ms (verified)
+  Run 6: 180.3033 ms (verified)
+  Run 7: 200.7612 ms (verified)
+  Run 8: 192.6823 ms (verified)
+  Run 9: 173.0835 ms (verified)
+  Run 10: 197.0604 ms (verified)
+Running horizontal with 8 threads...
+  Run 1: 179.3857 ms (verified)
+  Run 2: 151.2501 ms (verified)
+  Run 3: 148.9607 ms (verified)
+  Run 4: 154.4103 ms (verified)
+  Run 5: 154.9504 ms (verified)
+  Run 6: 152.7945 ms (verified)
+  Run 7: 165.4919 ms (verified)
+  Run 8: 160.5258 ms (verified)
+  Run 9: 152.6978 ms (verified)
+  Run 10: 146.2599 ms (verified)
+Running horizontal with 16 threads...
+  Run 1: 440.7777 ms (verified)
+  Run 2: 388.6931 ms (verified)
+  Run 3: 498.9888 ms (verified)
+  Run 4: 417.3001 ms (verified)
+  Run 5: 409.0626 ms (verified)
+  Run 6: 440.2511 ms (verified)
+  Run 7: 404.9083 ms (verified)
+  Run 8: 435.3925 ms (verified)
+  Run 9: 431.0359 ms (verified)
+  Run 10: 420.0826 ms (verified)
+
+====================================
+Benchmark completed!
+====================================
+C++ results: C:\Users\David\Desktop\UNI\SEM5\PPD\lab02PPD\results\cpp_results.csv
+Java results: C:\Users\David\Desktop\UNI\SEM5\PPD\lab02PPD\results\java_results.csv

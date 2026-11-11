@@ -1,0 +1,5 @@
+build/
+inputs/
+output.txt
+date.txt
+__pycache__/

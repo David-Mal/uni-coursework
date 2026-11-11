@@ -1,0 +1,14 @@
+Inclass 3 (WEEK 6)
+Message Passing Interface
+
+- Vector product (element-wise)
+
+process 0 distributes approximately equal segments to the other processes and then reconstructs the resulting vector
+scatter-gather approach for the same problem
+
+- Scalar product (dot product)
+
+variant 1: distribution using MPI_Scatter, followed by sending local sums to process 0, which then aggregates them
+variant 1.1: local sums are received using MPI_Recv (blocking)
+variant 1.2: local sums are received using MPI_IRecv
+variant 2: MPI_Scatter followed by MPI_Reduce

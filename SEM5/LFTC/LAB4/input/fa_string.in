@@ -1,0 +1,11 @@
+# FA for BarcaScript string constants (BNF v2, 1.4)
+#   <string> ::= '"' { any printable ASCII character except '"' } '"'
+# q0 = start, q1 = inside the string, q2 = closing quote read
+states   = q0 q1 q2
+alphabet = [ -~]
+initial  = q0
+final    = q2
+transitions
+  q0  ["]       q1
+  q1  [ !#-~]   q1
+  q1  ["]       q2

@@ -1,0 +1,3 @@
+Matrix size,Allocation Type,Method,No threads,Execution Time,Speedup
+10x10,dynamic,sequential,1,0.00214,1.0000
+10x10,dynamic,horizontal,2,0.86785,0.0025

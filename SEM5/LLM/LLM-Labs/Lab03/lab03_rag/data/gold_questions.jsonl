@@ -1,0 +1,9 @@
+{"question":"How many laboratory meetings are in the course?","expected_source":"syllabus.md"}
+{"question":"When is the final project demonstrated?","expected_source":"syllabus.md"}
+{"question":"How are laboratory submissions identified in Git?","expected_source":"assessment.md"}
+{"question":"What is the purpose of the third project milestone?","expected_source":"assessment.md"}
+{"question":"Which Python version is the reference environment?","expected_source":"infrastructure.md"}
+{"question":"Do the default exercises require a GPU?","expected_source":"infrastructure.md"}
+{"question":"What is the campus parking fee?","expected_source":null}
+{"question":"Which room contains the department printer?","expected_source":null}
+
