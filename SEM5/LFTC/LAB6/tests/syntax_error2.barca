@@ -1,0 +1,4 @@
+# Syntax error: a filter condition has no right-hand side
+squad = Squad([ { name: "Yamal", goals: 12 } ])
+scorers = squad ? goals >
+announce scorers
