@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "udllm-lab05"
+version = "1.0.0"
+description = "Standalone MCP laboratory for Understanding and Developing Large Language Models"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "httpx==0.28.1",
+  "mcp[cli]==2.2.0",
+  "pandas==2.3.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ipykernel==7.4.0",
+  "jupyterlab==4.6.4",
+  "nbclient==0.11.0",
+  "pytest==9.1.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lab05_mcp"]
+
+[tool.setuptools.package-data]
+lab05_mcp = ["data/*.json"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+testpaths = ["lab05_mcp/tests"]

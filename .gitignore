@@ -79,11 +79,11 @@ SEM5/PPD/**/cpp/main
 SEM5/PPD/lab01PPD/lab2/
 SEM5/PPD/inclass03PPD.zip
 
-# ── SEM5 generated / scratch (lab003PPD, LFTC LAB6) ──
+# ── SEM5 generated / scratch (lab03PPD, LFTC LAB6) ──
 # Scratch outputs of the PPD lab3 test runs (hundreds of generated Numar*.txt)
-SEM5/PPD/lab003PPD/work/
+SEM5/PPD/lab03PPD/work/
 # Zip copy of the lab3 folder (already in the repo as files)
-SEM5/PPD/lab003PPD.zip
+SEM5/PPD/lab03PPD.zip
 # flex/bison generated sources (rebuilt by the Makefile / build.bat)
 SEM5/LFTC/LAB6/lex.yy.c
 SEM5/LFTC/LAB6/barca.tab.c
