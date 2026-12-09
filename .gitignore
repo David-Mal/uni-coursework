@@ -89,3 +89,6 @@ SEM5/LFTC/LAB6/lex.yy.c
 SEM5/LFTC/LAB6/barca.tab.c
 SEM5/LFTC/LAB6/barca.tab.h
 SEM5/LFTC/LAB6/barca.output
+
+# Office lock files (created while a document is open)
+~$*
