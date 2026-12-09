@@ -1,0 +1,19 @@
+PROGRAM INTERNAL FORM (17 tokens)
+token      ST position (bucket, index)
+id         (47, 0)
+=          -
+Squad      -
+(          -
+[          -
+{          -
+id         (92, 0)
+const      (61, 0)
+,          -
+id         (0, 0)
+:          -
+const      (60, 0)
+}          -
+]          -
+)          -
+announce   -
+id         (47, 0)

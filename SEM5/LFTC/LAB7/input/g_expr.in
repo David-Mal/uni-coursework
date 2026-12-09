@@ -1,0 +1,11 @@
+# Extra test: the classic LL(1) grammar of arithmetic expressions (course example)
+#   E -> T E'   E' -> + T E' | eps   T -> F T'   T' -> * F T' | eps   F -> ( E ) | a
+nonterminals = E E' T T' F
+terminals    = + * ( ) a
+start        = E
+productions
+  E  -> T E'
+  E' -> + T E' | epsilon
+  T  -> F T'
+  T' -> * F T' | epsilon
+  F  -> ( E ) | a

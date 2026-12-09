@@ -1,0 +1,173 @@
+PROGRAM INTERNAL FORM (171 tokens)
+token      ST position (bucket, index)
+id         (20, 0)
+=          -
+Squad      -
+(          -
+[          -
+{          -
+id         (92, 0)
+:          -
+const      (69, 0)
+,          -
+id         (62, 0)
+:          -
+const      (94, 0)
+,          -
+id         (0, 0)
+:          -
+const      (14, 0)
+,          -
+id         (1, 0)
+:          -
+const      (14, 0)
+}          -
+,          -
+{          -
+id         (92, 0)
+:          -
+const      (31, 0)
+,          -
+id         (62, 0)
+:          -
+const      (57, 0)
+,          -
+id         (0, 0)
+:          -
+const      (16, 0)
+,          -
+id         (1, 0)
+:          -
+const      (15, 0)
+}          -
+,          -
+{          -
+id         (92, 0)
+:          -
+const      (12, 0)
+,          -
+id         (62, 0)
+:          -
+const      (61, 0)
+,          -
+id         (0, 0)
+:          -
+const      (19, 0)
+,          -
+id         (1, 0)
+:          -
+const      (22, 0)
+}          -
+,          -
+{          -
+id         (92, 0)
+:          -
+const      (61, 1)
+,          -
+id         (62, 0)
+:          -
+const      (80, 0)
+,          -
+id         (0, 0)
+:          -
+const      (60, 0)
+,          -
+id         (1, 0)
+:          -
+const      (23, 0)
+}          -
+]          -
+)          -
+id         (93, 0)
+=          -
+Squad      -
+(          -
+[          -
+]          -
+)          -
+id         (73, 0)
+=          -
+const      (25, 0)
+scout      -
+id         (8, 0)
+id         (7, 0)
+=          -
+id         (20, 0)
+?          -
+id         (62, 0)
+==         -
+id         (8, 0)
+if         -
+id         (7, 0)
+id         (74, 0)
+=          -
+id         (7, 0)
++          -
+id         (45, 0)
+=          -
+const      (1, 1)
+-          -
+id         (1, 0)
+for        -
+id         (78, 0)
+in         -
+id         (74, 0)
+->         -
+(          -
+id         (92, 0)
+,          -
+id         (45, 0)
+)          -
+announce   -
+id         (78, 0)
+end        -
+else       -
+announce   -
+const      (77, 0)
+id         (49, 0)
+=          -
+id         (20, 0)
+->         -
+(          -
+id         (92, 0)
+,          -
+id         (62, 0)
+)          -
+announce   -
+id         (49, 0)
+end        -
+id         (81, 0)
+=          -
+id         (20, 0)
+?          -
+(          -
+id         (62, 0)
+==         -
+const      (80, 0)
+or         -
+id         (62, 0)
+==         -
+const      (61, 0)
+)          -
+and        -
+id         (0, 0)
+>          -
+const      (17, 0)
+announce   -
+id         (81, 0)
+->         -
+(          -
+id         (92, 0)
+,          -
+id         (0, 0)
+)          -
+if         -
+id         (93, 0)
+announce   -
+id         (93, 0)
+else       -
+announce   -
+const      (95, 0)
+end        -
+announce   -
+id         (73, 0)

@@ -1,0 +1,63 @@
+# BarcaScript grammar (LAB2/Barca_DSL_BNF_v2.txt, part 2) written for LL(1).
+# The terminals are the PIF tokens of the Lab 3 / Lab 5 scanner:
+#   id    = any identifier            const = any number or string constant
+#   the keywords, operators and separators are written as they appear in the PIF.
+# Compared with BNF v2 the only change is  literal -> const  (the PIF does not
+# distinguish numbers from strings). Everything else is the BNF v2 rule by rule.
+nonterminals = program statements statement assignment input_statement print_statement
+               expression literal value list_expression list_source list_creation
+               operations operation filter_op add_op remove_op select_op
+               identifier_list more_identifiers record_list record_list_content
+               more_records record more_pairs pair condition or_rest and_condition
+               and_rest primary_condition simple_condition operator if_statement
+               optional_else for_loop statement_block if_test if_test_rest
+terminals    = id const Squad if else end for in and or announce scout
+               == != > < >= <= -> = ? + - ( ) [ ] { } , :
+start        = program
+productions
+  # 2.1 program structure
+  program             -> statement statements
+  statements          -> statement statements | epsilon
+  statement           -> assignment | input_statement | print_statement | if_statement | for_loop
+  # 2.2 simple statements
+  assignment          -> id = expression
+  input_statement     -> scout id
+  print_statement     -> announce expression
+  # 2.3 expressions
+  expression          -> literal | list_expression
+  literal             -> const
+  value               -> literal | id
+  # 2.4 list (Squad) expressions
+  list_expression     -> list_source operations
+  list_source         -> list_creation | id
+  list_creation       -> Squad ( record_list )
+  operations          -> operation operations | epsilon
+  operation           -> filter_op | add_op | remove_op | select_op
+  filter_op           -> ? condition
+  add_op              -> + id = value
+  remove_op           -> - id
+  select_op           -> -> ( identifier_list )
+  identifier_list     -> id more_identifiers
+  more_identifiers    -> , id more_identifiers | epsilon
+  # 2.5 records
+  record_list         -> [ record_list_content ]
+  record_list_content -> record more_records | epsilon
+  more_records        -> , record more_records | epsilon
+  record              -> { pair more_pairs }
+  more_pairs          -> , pair more_pairs | epsilon
+  pair                -> id : literal
+  # 2.6 conditions ("and" binds tighter than "or")
+  condition           -> and_condition or_rest
+  or_rest             -> or and_condition or_rest | epsilon
+  and_condition       -> primary_condition and_rest
+  and_rest            -> and primary_condition and_rest | epsilon
+  primary_condition   -> simple_condition | ( condition )
+  simple_condition    -> id operator value
+  operator            -> == | != | > | < | >= | <=
+  # 2.7 control structures
+  if_statement        -> if if_test statement_block optional_else end
+  optional_else       -> else statement_block | epsilon
+  for_loop            -> for id in list_expression statement_block end
+  statement_block     -> statement statements
+  if_test             -> literal operator value | list_creation operations | id if_test_rest
+  if_test_rest        -> operator value | operations

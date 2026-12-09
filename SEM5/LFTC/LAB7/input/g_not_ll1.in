@@ -1,0 +1,7 @@
+# Extra test: a grammar that is NOT LL(1) - both productions of S begin with x,
+# so M[S, x] receives two productions (the program must report the conflict)
+nonterminals = S
+terminals    = x y
+start        = S
+productions
+  S -> x S | x y

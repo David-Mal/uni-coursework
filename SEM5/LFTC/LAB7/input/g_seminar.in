@@ -1,0 +1,7 @@
+# Grammar from the seminar:  G = (N, T, P, S), N = {S}, T = {x, y}
+#   P: S -> xSy | epsilon         L(G) = { x^n y^n | n >= 0 }
+nonterminals = S
+terminals    = x y
+start        = S
+productions
+  S -> x S y | epsilon

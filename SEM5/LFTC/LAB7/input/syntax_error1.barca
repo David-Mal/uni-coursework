@@ -1,0 +1,6 @@
+# Syntax error: the "if" is never closed with "end"
+squad = Squad([ { name: "Yamal", goals: 12 } ])
+scout minGoals
+if minGoals > 5
+  announce "high"
+announce squad

@@ -1,0 +1,3 @@
+# Syntax error: a record needs "field: value" pairs separated by commas
+squad = Squad([ { name "Yamal", goals: 12 } ])
+announce squad
