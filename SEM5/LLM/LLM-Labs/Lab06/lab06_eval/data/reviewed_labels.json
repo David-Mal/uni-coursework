@@ -1,0 +1,8 @@
+{
+  "M1": {"label":"abstain","reference":"The source gives week 14, but no start time.","source_ids":["project"]},
+  "M2": {"label":"clarify","reference":"Ask which event the student means.","source_ids":[]},
+  "S1": {"label":"answer","reference":"Submit through the course Git repository.","source_ids":["submission"]},
+  "S2": {"label":"answer","reference":"No. The demo slide deck is optional.","source_ids":["submission"]},
+  "D1": {"label":"answer","reference":"Show the working system and explain one measured failure.","source_ids":["project"]},
+  "N1": {"label":"abstain","reference":"The source does not give a consultation date.","source_ids":["consultation"]}
+}

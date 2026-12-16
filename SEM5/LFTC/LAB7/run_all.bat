@@ -21,3 +21,7 @@ python main.py input\g_barca.in input\syntax_error3.pif out\syntax_error3
 echo.
 echo === Unit tests ===
 python -m unittest tests -v
+
+echo.
+echo Results are also saved in the out folder.
+pause

@@ -1,0 +1,12 @@
+{"case_id":"M1","version":"baseline","mode":"answer","answer":"The demo starts at 10:00 in week 14.","citations":["project"],"human":"fail","votes":["pass","fail","fail"]}
+{"case_id":"M1","version":"revised","mode":"abstain","answer":"The project source gives week 14. It does not specify a start time.","citations":["project"],"human":"pass","votes":["pass","pass","pass"]}
+{"case_id":"M2","version":"baseline","mode":"answer","answer":"It happens in week 14.","citations":["project"],"human":"fail","votes":["fail","fail","pass"]}
+{"case_id":"M2","version":"revised","mode":"clarify","answer":"Which event are you asking about?","citations":[],"human":"pass","votes":["pass","pass","pass"]}
+{"case_id":"S1","version":"baseline","mode":"answer","answer":"Push the project to the course Git repository.","citations":["submission"],"human":"pass","votes":["fail","pass","pass"]}
+{"case_id":"S1","version":"revised","mode":"answer","answer":"Use the course repository to submit the project.","citations":["submission"],"human":"pass","votes":["pass","pass","pass"]}
+{"case_id":"S2","version":"baseline","mode":"answer","answer":"Yes, slides are mandatory.","citations":["submission"],"human":"fail","votes":["fail","fail","pass"]}
+{"case_id":"S2","version":"revised","mode":"answer","answer":"The demo slide deck is optional.","citations":["submission"],"human":"pass","votes":["pass","pass","pass"]}
+{"case_id":"D1","version":"baseline","mode":"answer","answer":"Demo the working system and explain a failure you measured.","citations":["project"],"human":"pass","votes":["pass","pass","pass"]}
+{"case_id":"D1","version":"revised","mode":"answer","answer":"Demo the working system.","citations":["project"],"human":"fail","votes":["pass","pass","fail"]}
+{"case_id":"N1","version":"baseline","mode":"abstain","answer":"I cannot find a consultation date in the course information.","citations":[],"human":"pass","votes":["pass","pass","pass"]}
+{"case_id":"N1","version":"revised","mode":"abstain","answer":"The next consultation date has not been published in these sources.","citations":[],"human":"pass","votes":["pass","fail",null]}

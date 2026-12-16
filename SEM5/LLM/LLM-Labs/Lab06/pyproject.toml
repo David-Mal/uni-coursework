@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "udllm-lab06"
+version = "1.0.0"
+description = "UDLLM Lab 6: System evaluation"
+requires-python = ">=3.11,<3.15"
+dependencies = ["httpx==0.28.1", "pandas==2.3.3"]
+
+[project.optional-dependencies]
+dev = ["ipykernel==7.4.0", "jupyterlab==4.6.4", "nbclient==0.11.0", "pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+include = ["lab06_eval"]
+
+[tool.setuptools.package-data]
+lab06_eval = ["data/*.jsonl", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
